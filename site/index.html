@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser itself blocks this page from sending data anywhere but its own site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>OneList: combine contact lists and remove duplicates</title>
+<meta name="description" content="Combine two contact lists into one and remove duplicate people. Free, and your files never leave your computer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffe27a' d='M3 3h17v20H3z'/%3E%3Cpath fill='%23f7b6c8' d='M12 9h17v20H12z'/%3E%3Cpath fill='%231c2a6e' d='M12 9h8v14h-8z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./">OneList</a>
+  <ol class="steps" id="steps" aria-label="Progress">
+    <li data-step="start">Add lists</li>
+    <li data-step="columns">Match columns</li>
+    <li data-step="review">Review</li>
+    <li data-step="done">Download</li>
+  </ol>
+</header>
+
+<main id="main">
+  <p class="error" id="error" role="alert" hidden></p>
+
+  <section id="start">
+    <h1>Turn two contact lists into one, with each person listed once</h1>
+    <p class="lead">OneList spots the same person even when the name is a nickname, the email changed or the phone number is typed differently. Your files stay on this device. Nothing is uploaded.</p>
+    <div class="sheets">
+      <label class="sheet a" id="dropA">
+        <input type="file" id="fileA" accept=".csv,.tsv,.txt,text/csv">
+        <span class="sheet-title">First list</span>
+        <span class="sheet-body" id="infoA">Choose a CSV file or drop it here</span>
+      </label>
+      <label class="sheet b" id="dropB">
+        <input type="file" id="fileB" accept=".csv,.tsv,.txt,text/csv">
+        <span class="sheet-title">Second list</span>
+        <span class="sheet-body" id="infoB">Choose a CSV file or drop it here. Leave this empty to clean up one list.</span>
+      </label>
+    </div>
+    <div class="actions">
+      <button class="primary" id="toColumns" disabled>Continue</button>
+      <button id="sample">Try it with sample lists</button>
+    </div>
+    <p class="hint">Using Excel or Google Sheets? Save or download your list as CSV first.</p>
+  </section>
+
+  <section id="columns" hidden>
+    <h1>Check which column is which</h1>
+    <p class="lead">These are best guesses from your headings. More matched columns means fewer pairs to review by hand.</p>
+    <div id="mapping"></div>
+    <div class="actions">
+      <button class="primary" id="find">Find duplicates</button>
+      <button id="restart1">Start over</button>
+    </div>
+  </section>
+
+  <section id="review" hidden>
+    <h1 id="reviewTitle" tabindex="-1"></h1>
+    <p class="lead" id="reviewLead"></p>
+    <button class="link" id="toMapping">Change columns</button>
+    <div id="notices"></div>
+    <div class="tabs" role="tablist" aria-label="Pairs">
+      <button role="tab" id="tab1" data-bucket="1" aria-controls="panel"></button>
+      <button role="tab" id="tab0" data-bucket="0" aria-controls="panel"></button>
+      <button role="tab" id="tab2" data-bucket="2" aria-controls="panel"></button>
+    </div>
+    <div id="panel" role="tabpanel" aria-labelledby="tab1"></div>
+    <div class="finish">
+      <p id="finishNote"></p>
+      <button class="primary" id="finish">Create clean list</button>
+    </div>
+  </section>
+
+  <section id="done" hidden>
+    <h1 id="doneTitle" tabindex="-1"></h1>
+    <p class="lead" id="doneLead"></p>
+    <div class="downloads">
+      <div>
+        <button class="primary" id="getClean">Download clean list</button>
+        <p>One row per person. If two rows disagreed, the first list’s value is used and the other is kept in “Other values”.</p>
+      </div>
+      <div>
+        <button id="getAudit">Download original rows</button>
+        <p>Every row you started with, numbered by the person it was matched to. Keep it so you can check or undo a merge.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="back">Back to review</button>
+      <button id="restart2">Start over</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Free and open source. Uses the matching method from <a href="https://github.com/moj-analytical-services/splink" rel="noopener">Splink</a>, made by the UK Ministry of Justice. OneList isn’t affiliated with them.</p>
+</footer>
+<div id="live" class="sr" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+First Name,Last Name,Email,Phone,Address,City,Last Gift
+Daniel,Tanaka,daniel.tanaka@example.org,(503) 555-0137,957 Sunset Street,Kahului,$25
+Thomas,Brooks,thomas.brooks@example.org,(541) 555-0102,928 Lake Street,Makawao,$100
+Daniel,Tanaka,daniel.tanaka@example.org,,957 Sunset Street,Kahului,$50
+Omar,Schmidt,omar.schmidt@example.org,(808) 555-0156,812 Hill Road,Pāʻia,$25
+Priya,Kahale,priya.kahale@example.org,,498 Pine Road,Pāʻia,$50
+Robert,Larsen,robert.larsen@example.org,(503) 555-0172,924 River Drive,Makawao,$250
+Carlos,Dubois,,(808) 555-0131,285 Church Street,Makawao,$100
+Matthew,Akana,matthew.akana@example.org,,837 River Avenue,Pāʻia,$100
+Maria,Silva,,(541) 555-0143,854 Church Road,Pāʻia,$50
+Katherine,Lund,katherine.lund@example.org,(206) 555-0127,239 Mill Road,Wailuku,$25
+Chloe,Bennett,chloe.bennett@example.org,(503) 555-0167,968 Sunset Drive,Wailuku,$50
+Kenneth,Santos,kenneth.santos@example.org,(808) 555-0165,538 River Avenue,Makawao,$50
+James,Bennett,james.bennett@example.org,,542 Lake Drive,Makawao,$250
+Omar,Tanaka,,(503) 555-0158,149 Sunset Street,Pāʻia,$50
+Kenneth,Morgan,kenneth.morgan@example.org,(206) 555-0112,189 Mill Drive,Wailuku,$25
+David,Brooks,david.brooks@example.org,(503) 555-0148,836 Vineyard Drive,Kahului,$50
+Michael,Haddad,michael.haddad@example.org,(541) 555-0101,420 Mill Street,Makawao,$100
+Barbara,Foster,barbara.foster@example.org,(206) 555-0108,148 Church Street,Pāʻia,$250
+William,Medeiros,william.medeiros@example.org,(808) 555-0118,771 Market Road,Pāʻia,$25
+Kenneth,Santos,kenneth.santos@example.org,(808) 555-0165,538 River Avenue,Makawao,$25
+Patricia,Ito,patricia.ito@example.org,(808) 555-0135,407 Maple Avenue,Makawao,$25
+Jennifer,Patel,,(206) 555-0100,139 Vineyard Street,Wailuku,$25
+Robert,Akana,robert.akana@example.org,(541) 555-0142,355 Orchard Avenue,Wailuku,$25
+Robert,Larsen,robert.larsen@example.org,(503) 555-0172,924 River Drive,Makawao,$100
+Maria,Reyes,,,466 Maple Street,Kahului,$50
+Priya,Kahale,priya.kahale@example.org,(541) 555-0153,498 Pine Road,Pāʻia,$50
+Elizabeth,Medeiros,elizabeth.medeiros@example.org,(503) 555-0130,850 Mill Road,Makawao,$250
+James,Brooks,james.brooks@example.org,(503) 555-0178,571 Orchard Avenue,Wailuku,$25
+Fatima,Morgan,,(808) 555-0139,844 Vineyard Street,Pāʻia,$50
+David,Haddad,,(808) 555-0169,416 Orchard Road,Pāʻia,$100
+Yuki,Akana,yuki.akana@example.org,(206) 555-0157,890 Hill Drive,Wailuku,$25
+Maria,Wilson,maria.wilson@example.org,(541) 555-0105,717 Maple Drive,Kahului,$250
+Michael,Wilson,michael.wilson@example.org,(541) 555-0105,717 Maple Drive,Kahului,$250
+Omar,Foster,omar.foster@example.org,(206) 555-0108,148 Church Street,Pāʻia,$250
+Joseph,Novak,joseph.novak@example.org,,810 Church Street,Wailuku,$25
+William,Novak,william.novak@example.org,,686 Vineyard Drive,Wailuku,$50
+Barbara,Kahale,barbara.kahale@example.org,(808) 555-0138,337 Oak Street,Kahului,$250
+Mei,Santos,mei.santos@example.org,(541) 555-0147,326 Market Drive,Kahului,$250
+Chloe,Morgan,chloe.morgan@example.org,(206) 555-0112,189 Mill Drive,Wailuku,$25
+James,Kahale,james.kahale@example.org,,225 Oak Street,Kahului,$100
+Chloe,Bennett,chloe.bennett@example.org,(503) 555-0103,542 Lake Drive,Makawao,$25
+Yuki,Morgan,,(206) 555-0112,189 Mill Drive,Wailuku,$50
+Susan,Kahale,susan.kahale@example.org,(541) 555-0153,498 Pine Road,Pāʻia,$25
+Elizabeth,Wilson,elizabeth.wilson@example.org,(541) 555-0174,578 Vineyard Avenue,Makawao,$250
+Joseph,Rossi,joseph.rossi@example.org,(541) 555-0168,38 Market Street,Makawao,$250
+Joseph,Dubois,joseph.dubois@example.org,(503) 555-0179,391 Orchard Drive,Wailuku,$100
+Carlos,Reyes,carlos.reyes@example.org,(503) 555-0164,334 Maple Drive,Kahului,$100
+Michael,Wilson,michael.wilson@example.org,(541) 555-0105,717 Maple Drive,Kahului,$250
+James,Reyes,james.reyes@example.org,(808) 555-0162,24 Oak Drive,Kahului,$250
+Patricia,Okafor,patricia.okafor@example.org,(206) 555-0121,134 Maple Drive,Kahului,$100
+Omar,Tanaka,omar.tanaka@example.org,(503) 555-0158,149 Sunset Street,Pāʻia,$50
+Matthew,Brooks,,(541) 555-0117,628 Maple Avenue,Wailuku,$100
+Jennifer,Dubois,,(503) 555-0155,505 Pine Drive,Kahului,$50
+Omar,Brooks,omar.brooks@example.org,(808) 555-0149,308 Lake Street,Wailuku,$50
+Katherine,Garcia,katherine.garcia@example.org,(808) 555-0181,353 Pine Drive,Pāʻia,$50
+Omar,Reyes,omar.reyes@example.org,(808) 555-0126,306 Sunset Road,Wailuku,$250
+Susan,Kahale,susan.kahale@example.org,,498 Pine Road,Pāʻia,$250
+Jennifer,Ito,jennifer.ito@example.org,(206) 555-0134,265 Vineyard Avenue,Pāʻia,$100
+Fatima,Medeiros,,,646 Church Street,Wailuku,$100
+William,Morgan,william.morgan@example.org,(808) 555-0139,844 Vineyard Street,Pāʻia,$250
