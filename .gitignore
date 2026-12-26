@@ -3,3 +3,5 @@ dist/
 OneList.html
 __pycache__/
 shots/
+benchmark/.cache/
+benchmark/data/
