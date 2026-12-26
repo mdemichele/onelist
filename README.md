@@ -35,7 +35,7 @@ Tests: `cargo test --release --manifest-path engine/Cargo.toml`, and `python3 sc
 
 ## How matching works
 
-The engine is a small Rust version of the Fellegi-Sunter model, the method [Splink](https://github.com/moj-analytical-services/splink) uses. It is not Splink and has no connection to the UK Ministry of Justice. With this project's extra rules switched off, it agreed with Splink 5.0.0 on 99% or more of confident matches on each of four test lists.
+The engine is a small Rust version of the Fellegi-Sunter model, the method [Splink](https://github.com/moj-analytical-services/splink) uses. It compares names, emails, phones and addresses, and weighs each agreement by how often it would happen by chance in your lists.
 
 Accuracy on made-up lists with known answers:
 
@@ -47,6 +47,41 @@ Accuracy on made-up lists with known answers:
 | about 25,800 | 97% | 82% | 620 | 89% |
 
 These lists are synthetic, with few distinct names, and were used while tuning. **Real lists will score differently.** The match weights (`M` in `model.rs`) are hand-set starting values.
+
+## Compared with Splink
+
+[Splink](https://github.com/moj-analytical-services/splink) is an excellent open source Python library for record linkage from the UK Ministry of Justice. OneList uses the same statistical method, rewritten in Rust for one job: contact lists in a web page. It contains no Splink code and isn't affiliated with the Ministry.
+
+**In the browser, OneList is about 6 to 22 times faster at matching, and its engine is about 65 times smaller.**
+
+| In the browser | Splink 5.0.0 (Python via Pyodide) | OneList | Difference |
+|---|---|---|---|
+| Engine size, uncompressed | 35 MB | 0.55 MB | 65x smaller |
+| Startup, not counting download | 10.7 s | under 0.1 s | over 100x faster |
+| Match 895 rows | 6.2 s | 0.28 s | 22x faster |
+| Match 5,176 rows | 4.9 s | 0.77 s | 6x faster |
+| Match 25,815 rows | 8.1 s | 1.1 s | 7x faster |
+
+Splink's 895-row time includes some first-run warm-up, because it ran first in each session.
+
+**Outside the browser, the gap mostly disappears.** Splink's heavy work runs in DuckDB, which is already fast:
+
+| Running natively | Splink 5.0.0 | OneList |
+|---|---|---|
+| Match 895 rows | 0.44 s | 0.19 s |
+| Match 5,176 rows | 0.66 s | 0.57 s |
+| Match 25,815 rows | 1.2 s | 1.1 s |
+
+**Same answers.** With OneList's extra rules switched off and both tools using the same settings, they agreed on 1,979 of 1,982 confident matches (99% or higher) across four test lists. The extra rules then hold back look-alike relatives, neighbours and similar emails for a person to check.
+
+**Choose Splink instead** if you have very large datasets, records that aren't contacts, or a need to train and tune your own model. It also runs on Spark and other databases.
+
+<details>
+<summary>How this was measured</summary>
+
+Median of 5 runs on a 2-core 2.3 GHz Intel Xeon in headless Chromium, with a fresh browser each time and all files served locally. Native Splink had one warm-up run first. Times cover reading the lists, cleaning them and scoring pairs, except native OneList, which leaves out reading the files. The lists are synthetic. Splink used the settings written for this project's prototype (fixed match weights, five blocking rules, one million sampled pairs), so a different setup could be faster or slower.
+
+</details>
 
 ## Known limits
 
