@@ -30,6 +30,7 @@ The site appears at `https://<your-username>.github.io/<repository-name>/`. Ever
 | `engine/src/lib.rs` | Reads and writes CSVs; the functions the page calls |
 | `site/` | The page: plain HTML, CSS and JavaScript |
 | `scripts/browser_test.py` | Clicks through the whole flow in a real browser |
+| `benchmark/` | Times this engine against Splink and checks they agree |
 
 Tests: `cargo test --release --manifest-path engine/Cargo.toml`, and `python3 scripts/browser_test.py` after a build.
 
@@ -80,6 +81,8 @@ Splink's 895-row time includes some first-run warm-up, because it ran first in e
 <summary>How this was measured</summary>
 
 Median of 5 runs on a 2-core 2.3 GHz Intel Xeon in headless Chromium, with a fresh browser each time and all files served locally. Native Splink had one warm-up run first. Times cover reading the lists, cleaning them and scoring pairs, except native OneList, which leaves out reading the files. The lists are synthetic. Splink used the settings written for this project's prototype (fixed match weights, five blocking rules, one million sampled pairs), so a different setup could be faster or slower.
+
+To run it yourself, see [`benchmark/`](benchmark/README.md).
 
 </details>
 
